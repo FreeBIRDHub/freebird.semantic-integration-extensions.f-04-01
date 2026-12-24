@@ -1,0 +1,103 @@
+{
+  "artefact_paths": "module",
+  "artefacts": [
+    {
+      "artefact_type": "smcubes_csv",
+      "output_file": "artefacts/smcubes_artefacts/mapping_definition.csv",
+      "row_selector": "the USER_EBA_qAFF rows of freebird.semantic-integrations.shared, read on TYP_FNNCL_ASST_INSTRMNT_ANNX_V",
+      "rows_expected": 1,
+      "rows_written": 1,
+      "semantic_type": "mapping_definition",
+      "sha256": "7876c894e8090120288ec40b5912cf6cdf797a0b2b70344e51799f6346f30890",
+      "source_file": "artefacts/smcubes_artefacts/mapping_definition.csv"
+    },
+    {
+      "artefact_type": "smcubes_csv",
+      "output_file": "artefacts/smcubes_artefacts/member_mapping.csv",
+      "row_selector": "the USER_EBA_qAFF rows of freebird.semantic-integrations.shared, read on TYP_FNNCL_ASST_INSTRMNT_ANNX_V",
+      "rows_expected": 1,
+      "rows_written": 1,
+      "semantic_type": "member_mapping",
+      "sha256": "ba65efda2a48d02b42583175109f5da324073f6bcf30b0faceaf7db0a49e5415",
+      "source_file": "artefacts/smcubes_artefacts/member_mapping.csv"
+    },
+    {
+      "artefact_type": "smcubes_csv",
+      "output_file": "artefacts/smcubes_artefacts/member_mapping_item.csv",
+      "row_selector": "the USER_EBA_qAFF pairs of freebird.semantic-integrations.shared, read on TYP_FNNCL_ASST_INSTRMNT_ANNX_V, for TYP_INSTRMNT_147, TYP_INSTRMNT_1114, TYP_INSTRMNT_1115, TYP_INSTRMNT_1116 and TYP_INSTRMNT_T2",
+      "rows_expected": 10,
+      "rows_written": 10,
+      "semantic_type": "member_mapping_item",
+      "sha256": "0656e476603c45f78c141670a70c6885dd5dc38e55350e301f4a850abb3b8526",
+      "source_file": "artefacts/smcubes_artefacts/member_mapping_item.csv"
+    },
+    {
+      "artefact_type": "smcubes_csv",
+      "output_file": "artefacts/smcubes_artefacts/variable_mapping.csv",
+      "row_selector": "the USER_EBA_qAFF rows of freebird.semantic-integrations.shared, read on TYP_FNNCL_ASST_INSTRMNT_ANNX_V",
+      "rows_expected": 1,
+      "rows_written": 1,
+      "semantic_type": "variable_mapping",
+      "sha256": "2d48ed96be64694ee0d054a358d1c6187447d08d4f4f3429ac0d06066d895b6c",
+      "source_file": "artefacts/smcubes_artefacts/variable_mapping.csv"
+    },
+    {
+      "artefact_type": "smcubes_csv",
+      "output_file": "artefacts/smcubes_artefacts/variable_mapping_item.csv",
+      "row_selector": "the USER_EBA_qAFF rows of freebird.semantic-integrations.shared, read on TYP_FNNCL_ASST_INSTRMNT_ANNX_V",
+      "rows_expected": 2,
+      "rows_written": 2,
+      "semantic_type": "variable_mapping_item",
+      "sha256": "60bf19765817d67715a773c58fccb8214cef2c497676d7479b3abe7ff875b19e",
+      "source_file": "artefacts/smcubes_artefacts/variable_mapping_item.csv"
+    },
+    {
+      "artefact_type": "smcubes_csv",
+      "output_file": "artefacts/smcubes_artefacts/mapping_to_cube.csv",
+      "row_selector": "every mapping_to_cube row of freebird.semantic-integrations.f-04-01, with USER_EBA_qAFF replaced by USER_EBA_qAFF_ANNX_V",
+      "rows_expected": 9,
+      "rows_written": 9,
+      "semantic_type": "mapping_to_cube",
+      "sha256": "8ffd81eff8933dd783d052de3c9e7622a62f4ed6315e7d13115ea6a89d8d018b",
+      "source_file": "artefacts/smcubes_artefacts/mapping_to_cube.csv"
+    }
+  ],
+  "dependency_types": {
+    "derived_from": [],
+    "references": [
+      "freebird.reference-definitions.shared",
+      "freebird.semantic-integrations.shared"
+    ]
+  },
+  "dependency_versions": {
+    "freebird.reference-definitions.shared": "v1.3.0",
+    "freebird.semantic-integrations.shared": "v1.3.0"
+  },
+  "extracted_from": {
+    "branch": "v1.0.0",
+    "commit": "6344f1c55af991e6780dbc3cf7c3c9d673dacdf3",
+    "path": ".",
+    "repository_url": "https://github.com/FreeBIRDHub/freebird.semantic-integrations.shared"
+  },
+  "module_id": "freebird.semantic-integration-extensions.f-04-01",
+  "module_type": "semantic_integrations",
+  "notes": [
+    "The EBA product mapping F 04.01 reports on, read on the variable its ECB output layer carries.",
+    "freebird.semantic-integrations.shared maps EBA_qAFF onto INSTRMNT_TYP_PRDCT. The ECB F 04.01 output layer reports the same products on TYP_FNNCL_ASST_INSTRMNT_ANNX_V instead: 20 of its structure items name that variable and none name INSTRMNT_TYP_PRDCT, so the shared mapping lands on a variable the cube does not carry. F 05.01 is unaffected and keeps the shared mapping, which is what its own output layer reports on.",
+    "USER_EBA_qAFF_ANNX_V is the shared mapping with the FreeBIRD side of its pairs read on TYP_FNNCL_ASST_INSTRMNT_ANNX_V. Both variables are in domain TYP_INSTRMNT, so each pair keeps its shared member and no pair is invented here. Since v1.0.1 it keeps five of the shared mapping's twelve pairs: eba_qFI_qx2001, qx2006, qx2015 and qx2018 to TYP_INSTRMNT_147, 1114, 1115 and 1116, and eba_qFI_qx2149 to TYP_INSTRMNT_T2, which F 04.01's row 0190 names.",
+    "A module of its own rather than a row in freebird.semantic-integrations.shared or freebird.semantic-integration-extensions.finrep: freebird.workspace.finrep-all pins both of those and must not change. Only freebird.report-release.birdbench-demo pins this one.",
+    "Row ids sit above every id the release closure uses (member_mapping_item 9504, variable_mapping_item 3664) so they cannot collide with a pinned module's.",
+    "This module carries all 9 of F 04.01's assignments, not just the amended one, because freebird.report-release.birdbench-demo pins modules whole: there is no way to pin freebird.semantic-integrations.f-04-01 and drop its USER_EBA_qAFF row. Eight rows are that module's own, unchanged apart from their ID; the ninth names USER_EBA_qAFF_ANNX_V. Every other MAPPING_ID resolves in freebird.semantic-integrations.shared, which the release already pins.",
+    "v1.0.1 (2026-12-23): member_mapping_item keeps 10 of v1.0.0's 24 rows, mapping rows 1-4 and 7 with their v1.0.0 ids. Mapping rows 5, 6 and 8-12 (eba_qFI_qx2106, qx2109, qx2240, qx2241, qx2242, qx2243 and qx2379 to TYP_INSTRMNT_090, 031, 80, 114, 141, 51 and 71) are dropped: the mapping keeps only the reference members wanted for F 04.01. Row 7 (eba_qFI_qx2149 to TYP_INSTRMNT_T2) stays because F 04.01's row 0190 is annotated with eba_qFI_qx2149 and without it loses its reference mapping. Every other file is unchanged.",
+    "v1.1.0 (2026-12-23): renamed from freebird.semantic-integration-extensions.f-04-01-ecb. The -ecb modules it complemented now carry the plain names, so it drops the suffix too. No artefact changes."
+  ],
+  "publication_release": "v1.3.0",
+  "repository_source": {
+    "branch": "v1.3.0",
+    "path": ".",
+    "repository_url": "https://github.com/FreeBIRDHub/freebird.semantic-integration-extensions.f-04-01"
+  },
+  "smcubes_standard": "2.0",
+  "status": "release",
+  "version": "v1.3.0"
+}

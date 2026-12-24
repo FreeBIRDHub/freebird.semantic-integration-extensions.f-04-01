@@ -1,0 +1,26 @@
+{
+  "changes": [
+    "First publication as v1.0.0 (2026-12-22): a new module, authored for this release rather than copied from an upstream repository. It amends how F 04.01 reads the EBA product breakdown EBA_qAFF, which freebird.semantic-integrations.shared maps onto INSTRMNT_TYP_PRDCT: F 04.01's ECB output layer reports on TYP_FNNCL_ASST_INSTRMNT_ANNX_V and carries no INSTRMNT_TYP_PRDCT item. USER_EBA_qAFF_ANNX_V is the shared mapping read on that variable, with every member pair unchanged. Carries all nine of F 04.01's mapping_to_cube assignments so that a release need not pin freebird.semantic-integrations.f-04-01 and its superseded USER_EBA_qAFF row. Every dependency is pinned to its v1.0.0 commit.",
+    "v1.0.1 (2026-12-23): USER_EBA_qAFF_ANNX_V keeps five of its twelve member pairs, to TYP_INSTRMNT_147, 1114, 1115, 1116 and T2; member_mapping_item.csv goes from 24 rows to 10, each kept row with its v1.0.0 id. Every other payload file is unchanged.",
+    "v1.1.0 (2026-12-23): renamed from freebird.semantic-integration-extensions.f-04-01-ecb (v1.0.1, commit c2e183a9611d20f3ab0ece064fd600f3343f5441). The -ecb modules it complemented now carry the plain names, so it drops the suffix too. Every payload file is unchanged.",
+    "Republished as v1.2.1 (2026-12-23). v1.2.1 publishes every active FreeBIRDHub module at one version, each pinning its dependencies to their v1.2.1 commits, and adds the Apache License 2.0 to every repository as LICENSE. Content changes: the copyright and EPL-2.0 header comment is removed from the 51 Python files of freebird.generated-python.derivations and from the short-position derivation in freebird.manual-derivation-extensions.finrep and its copy in freebird.manual-derivation-extensions.f-04-01-f-05-01; and freebird.transformations.f-05-01 drops F 05.01's two TYP_INSTRMNT_147 stub rules on TYP_FNNCL_ASST_INSTRMNT_ANNX_V with their 2 cube links, 8 cube structure item links and 8 value routines. No other artefact changes."
+  ],
+  "module_id": "freebird.semantic-integration-extensions.f-04-01",
+  "origin_repository_source": {
+    "branch": "v1.0.0",
+    "commit": "6344f1c55af991e6780dbc3cf7c3c9d673dacdf3",
+    "path": ".",
+    "repository_url": "https://github.com/FreeBIRDHub/freebird.semantic-integrations.shared"
+  },
+  "preserved_payload_sha256": {
+    "artefacts/smcubes_artefacts/mapping_definition.csv": "7876c894e8090120288ec40b5912cf6cdf797a0b2b70344e51799f6346f30890",
+    "artefacts/smcubes_artefacts/mapping_to_cube.csv": "8ffd81eff8933dd783d052de3c9e7622a62f4ed6315e7d13115ea6a89d8d018b",
+    "artefacts/smcubes_artefacts/member_mapping.csv": "ba65efda2a48d02b42583175109f5da324073f6bcf30b0faceaf7db0a49e5415",
+    "artefacts/smcubes_artefacts/member_mapping_item.csv": "0656e476603c45f78c141670a70c6885dd5dc38e55350e301f4a850abb3b8526",
+    "artefacts/smcubes_artefacts/variable_mapping.csv": "2d48ed96be64694ee0d054a358d1c6187447d08d4f4f3429ac0d06066d895b6c",
+    "artefacts/smcubes_artefacts/variable_mapping_item.csv": "60bf19765817d67715a773c58fccb8214cef2c497676d7479b3abe7ff875b19e"
+  },
+  "publication_release": "v1.2.1",
+  "schema_version": 1,
+  "source_module_json_sha256": "8afaaf2f66e167147f354fad66f3252b9efd62bd841d1d504ce0353f03cb504e"
+}
